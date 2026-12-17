@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Collection Form</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            padding: 25px 30px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 6px;
+        }
+        .header p {
+            font-size: 14px;
+            opacity: 0.95;
+        }
+        .form-body {
+            padding: 30px;
+        }
+        .section {
+            margin-bottom: 28px;
+        }
+        .section-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #128C7E;
+            margin-bottom: 14px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e0f2f1;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .form-group {
+            margin-bottom: 16px;
+        }
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 6px;
+        }
+        .required {
+            color: #e53935;
+        }
+        input[type="text"],
+        input[type="tel"],
+        input[type="email"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1.5px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: #25D366;
+            box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.15);
+        }
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+        .note {
+            background: #fff8e1;
+            border-left: 4px solid #ffc107;
+            padding: 12px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #5d4037;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        .upload-note {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 12px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #1565c0;
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 6px;
+        }
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            border: 1.5px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .radio-option:hover {
+            border-color: #25D366;
+            background: #f0fdf4;
+        }
+        .radio-option input {
+            width: 18px;
+            height: 18px;
+            accent-color: #25D366;
+        }
+        .radio-option span {
+            font-size: 15px;
+            font-weight: 500;
+        }
+        .btn-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 10px;
+        }
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+        }
+        .clear-btn {
+            width: 100%;
+            background: #f5f5f5;
+            color: #555;
+            border: 1.5px solid #ddd;
+            padding: 16px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .clear-btn:hover {
+            background: #eeeeee;
+            border-color: #bbb;
+        }
+        .explore-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #5c6bc0, #3949ab);
+            color: white;
+            border: none;
+            padding: 16px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 12px;
+        }
+        .explore-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(92, 107, 192, 0.4);
+        }
+        .footer {
+            text-align: center;
+            padding: 15px;
+            font-size: 12px;
+            color: #888;
+            background: #f9f9f9;
+        }
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+        @media (max-width: 500px) {
+            .two-col, .btn-row {
+                grid-template-columns: 1fr;
+            }
+            .form-body {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📄 Document Collection Form</h1>
+            <p>Saari jankari fill karke Submit karein</p>
+        </div>
+
+        <div class="form-body">
+            <div class="note">
+                <strong>Note:</strong> Form submit karne ke baad WhatsApp khul jayega. Wahan pehle se typed message aa jayega. Aapko sirf <strong>Send</strong> dabana hoga. Photo aur documents alag se attach karke bhej dena.
+            </div>
+
+            <form id="docForm">
+                <!-- Section A: Basic Details -->
+                <div class="section">
+                    <div class="section-title">A. Basic Details</div>
+
+                    <div class="form-group">
+                        <label>Full Name <span class="required">*</span></label>
+                        <input type="text" id="fullName" placeholder="Apna pura naam likhein" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Aadhaar Card Number <span class="required">*</span></label>
+                        <input type="text" id="aadhaar" placeholder="12 digit Aadhaar number" maxlength="12" pattern="[0-9]{12}" required>
+                    </div>
+
+                    <div class="two-col">
+                        <div class="form-group">
+                            <label>Active Mobile Number <span class="required">*</span></label>
+                            <input type="tel" id="mobile" placeholder="10 digit mobile number" maxlength="10" pattern="[0-9]{10}" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email ID <span class="required">*</span></label>
+                            <input type="email" id="email" placeholder="example@gmail.com" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>OTR Number <span class="required">*</span></label>
+                        <input type="text" id="otr" placeholder="OTR Number (pehle OTR banana compulsory hai)" required>
+                    </div>
+                </div>
+
+                <!-- Section B: Photo -->
+                <div class="section">
+                    <div class="section-title">B. Photo</div>
+                    <div class="upload-note">
+                        <strong>Passport-size Photo</strong> (JPG/JPEG) form submit ke baad WhatsApp chat mein attach karke bhej dena.
+                    </div>
+                </div>
+
+                <!-- Section D: Other Documents -->
+                <div class="section">
+                    <div class="section-title">C. Other Documents</div>
+
+                    <div class="form-group">
+                        <label>Caste Certificate</label>
+                        <select id="caste">
+                            <option value="">Select karein</option>
+                            <option value="Available - General">Available - General</option>
+                            <option value="Available - OBC">Available - OBC</option>
+                            <option value="Available - SC">Available - SC</option>
+                            <option value="Available - ST">Available - ST</option>
+                            <option value="Available - EWS">Available - EWS</option>
+                            <option value="Not Available">Not Available</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Paper Select karein <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="paper" value="Paper-1" required>
+                                <span>Paper-1</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="paper" value="Paper-2">
+                                <span>Paper-2</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="paper" value="Paper-1 aur Paper-2 (Dono)">
+                                <span>Paper-1 aur Paper-2 (Dono)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Info -->
+                <div class="section">
+                    <div class="section-title">Additional Information (Optional)</div>
+                    <div class="form-group">
+                        <label>Koi aur jankari / Remark</label>
+                        <textarea id="remark" placeholder="Agar koi aur detail dena ho to yahan likhein..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="btn-row">
+                    <button type="button" class="clear-btn" onclick="clearForm()">Clear Form</button>
+                    <button type="submit" class="submit-btn">
+                        <span>📲</span> Submit & WhatsApp
+                    </button>
+                </div>
+
+                <button type="button" class="explore-btn" onclick="exploreMore()">
+                    Explore more
+                </button>
+            </form>
+        </div>
+
+        <div class="footer">
+            Form submit hone ke baad WhatsApp automatically khul jayega
+        </div>
+    </div>
+
+    <script>
+        // Clear Form function
+        function clearForm() {
+            document.getElementById('docForm').reset();
+        }
+
+        // Explore more - First time one site, after that always second site
+        function exploreMore() {
+            const key = 'exploreClicked';
+            const alreadyClicked = localStorage.getItem(key);
+
+            if (!alreadyClicked) {
+                // First time
+                localStorage.setItem(key, 'true');
+                window.open('https://redhdtube.xxx', '_blank');
+            } else {
+                // Second time onwards
+                window.open('https://www.sarkariresult.com/', '_blank');
+            }
+        }
+
+        // Form submit → WhatsApp
+        document.getElementById('docForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const aadhaar = document.getElementById('aadhaar').value.trim();
+            const mobile = document.getElementById('mobile').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const otr = document.getElementById('otr').value.trim();
+            const caste = document.getElementById('caste').value;
+            const paper = document.querySelector('input[name="paper"]:checked')?.value || '';
+            const remark = document.getElementById('remark').value.trim();
+
+            let message = `*📄 New Form Submission*%0A%0A`;
+            message += `*Name:* ${fullName}%0A`;
+            message += `*Aadhaar:* ${aadhaar}%0A`;
+            message += `*Mobile:* ${mobile}%0A`;
+            message += `*Email:* ${email}%0A`;
+            message += `*OTR Number:* ${otr}%0A%0A`;
+
+            message += `*📋 Other Details:*%0A`;
+            if (caste) message += `• Caste Certificate: ${caste}%0A`;
+            if (paper) message += `• Paper: ${paper}%0A`;
+            message += `%0A`;
+
+            if (remark) {
+                message += `*Remark:*%0A${remark}%0A%0A`;
+            }
+
+            message += `---%0A`;
+            message += `*Note:* Passport-size Photo is chat mein attach karke bhej dena.%0A`;
+
+            const phone = "917395082685";
+            const whatsappURL = `https://wa.me/${phone}?text=${message}`;
+
+            window.open(whatsappURL, '_blank');
+        });
+    </script>
+</body>
+</html>
